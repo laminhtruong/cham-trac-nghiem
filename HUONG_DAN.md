@@ -90,14 +90,16 @@ Mỗi lớp là một tab, đặt tên theo `Khối-Lớp` (ví dụ `11-03`). M
 
 ## Đưa app lên mạng (GitHub Pages)
 
-Camera điện thoại chỉ hoạt động khi trang web chạy qua **HTTPS**. Cách đơn giản nhất là dùng GitHub Pages (miễn phí):
+App đang chạy tại **https://laminhtruong.github.io/cham-trac-nghiem/**.
+File của app nằm trong thư mục `cham-trac-nghiem/` của repo `laminhtruong.github.io` (máy này: `E:\Nodejs\laminhtruong.github.io`).
 
-1. Tạo một repository trên GitHub, rồi đưa **nội dung thư mục `web/`** lên đó.
-   **Không** đưa thư mục `docs/` lên, vì trong đó có đáp án.
-2. Vào **Settings → Pages**, chọn nhánh `main`, thư mục `/ (root)`, rồi bấm **Save**.
-3. Sau khoảng 1 phút, app chạy tại địa chỉ `https://<tên-tài-khoản>.github.io/<tên-repo>/`.
+Cập nhật app:
+1. Chép toàn bộ nội dung `web/` vào `E:\Nodejs\laminhtruong.github.io\cham-trac-nghiem\`.
+2. Commit và push repo `laminhtruong.github.io` (nhánh `master`).
 
-> Mỗi khi cập nhật app, hãy tăng `VERSION` trong `web/sw.js` để điện thoại tải bản mới.
+Lưu ý:
+- **Không** chép thư mục `docs/` lên, vì trong đó có đáp án.
+- Mỗi khi cập nhật, hãy tăng `VERSION` trong `web/sw.js` để điện thoại tải bản mới.
 
 ## Dành cho người phát triển
 
