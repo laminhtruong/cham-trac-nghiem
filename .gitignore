@@ -1,0 +1,4 @@
+docs/
+tests/data/
+.playwright-mcp/
+node_modules/

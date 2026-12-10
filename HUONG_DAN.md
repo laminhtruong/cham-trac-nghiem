@@ -1,0 +1,116 @@
+# Hướng dẫn sử dụng app Chấm trắc nghiệm
+
+App dùng camera điện thoại để chụp phiếu trả lời (trang 1 của đề), tự chấm điểm, rồi lưu điểm vào Google Sheets.
+Mỗi lớp được lưu thành 1 tab riêng.
+
+---
+
+## Bước 1. Tạo Google Sheets và Apps Script (làm 1 lần)
+
+1. Tạo một file Google Sheets mới, ví dụ đặt tên là "Điểm KTCKI Tin 11".
+2. Trên thanh menu, chọn **Tiện ích mở rộng → Apps Script**.
+3. Xoá hết nội dung có sẵn, rồi dán toàn bộ nội dung file `apps-script/Code.gs` vào.
+4. Ở dòng đầu tiên, đổi `MA_BI_MAT` thành một mã riêng mà chỉ thầy/cô biết, ví dụ:
+   ```js
+   const MA_BI_MAT = 'tin11-thuthiem-2026';
+   ```
+5. Bấm 💾 để **Lưu**.
+6. Bấm **Triển khai (Deploy) → Tùy chọn triển khai mới (New deployment)**:
+   - Bấm biểu tượng ⚙ và chọn loại **Ứng dụng web (Web app)**.
+   - **Thực thi với tư cách (Execute as):** *Tôi (Me)*.
+   - **Ai có quyền truy cập (Who has access):** *Bất kỳ ai (Anyone)*.
+   - Bấm **Triển khai**, rồi bấm **Cấp quyền truy cập** và chọn tài khoản Google của thầy/cô.
+     Nếu thấy cảnh báo "Google chưa xác minh ứng dụng này", bấm **Nâng cao → Đi tới … (không an toàn)**. Script này do chính thầy/cô tạo nên dùng được bình thường.
+7. Sao chép **URL ứng dụng web**. URL có dạng `https://script.google.com/macros/s/…/exec`.
+
+> Nếu sau này sửa `Code.gs`, cần vào **Triển khai → Quản lý các bản triển khai**, bấm ✏ rồi chọn **Phiên bản mới** để cập nhật.
+> Làm cách này thì URL giữ nguyên.
+
+## Bước 2. Cài đặt app trên điện thoại
+
+1. Mở app bằng Chrome (Android) hoặc Safari (iPhone), rồi cho phép app dùng camera.
+2. Bấm biểu tượng ⚙ **Cài đặt**:
+   - **File đáp án (CSV):** chọn file đáp án, ví dụ `DapAn_KTCKI_TinHoc11_48MaDe.csv`. Cần chép file vào điện thoại trước.
+   - **URL Apps Script:** dán URL đã sao chép ở Bước 1.
+   - **Mã bí mật:** nhập đúng mã `MA_BI_MAT` đã đặt ở Bước 1.
+   - Bấm **Lưu**, rồi bấm **Kiểm tra kết nối**. App sẽ báo ✔ nếu kết nối thành công.
+3. (Nên làm) Trong menu trình duyệt, chọn **Thêm vào màn hình chính**. App sẽ mở như một ứng dụng bình thường và vẫn mở được khi mất mạng.
+
+File đáp án chỉ lưu trên điện thoại, không đưa lên mạng. Với kỳ thi khác, thầy/cô chỉ cần tải file CSV mới lên.
+File CSV cần có các cột `MaDe, I.1 … I.24, II.1a … II.4d`, đáp án Phần II ghi là `D` (Đúng) hoặc `S` (Sai).
+
+## Bước 3. Chấm bài
+
+1. Đặt phiếu trên mặt bàn phẳng, đủ sáng và không có bóng đổ đè lên phiếu.
+2. Giữ điện thoại dọc, phía trên phiếu, sao cho **cả 4 ô vuông đen ở 4 góc** phiếu trả lời đều nằm trong khung hình.
+3. Khi khung viền chuyển sang **màu xanh**, giữ yên khoảng nửa giây để app **tự chụp**. Thầy/cô cũng có thể bấm nút tròn để chụp tay.
+4. Màn hình **Kiểm tra phiếu** hiện ra:
+   - Phía trên là **SBD**, **mã đề** và **tổng điểm**.
+   - Trên ảnh phiếu: vòng **xanh** là học sinh chọn đúng, vòng **đỏ** là chọn sai, vòng **xanh nét đứt** là đáp án đúng.
+   - Câu nền **vàng** là câu cần xem lại: học sinh bỏ trống, tô 2 ô, tô quá mờ, hoặc có vết tẩy.
+   - Nếu app đọc sai, bấm vào đáp án ở danh sách bên dưới để sửa, hoặc sửa trực tiếp ô SBD và Mã đề.
+   - Chạm vào ảnh để phóng to.
+5. Bấm **Lưu & chụp tiếp**. Điểm được gửi lên Google Sheets và app quay lại camera để chụp phiếu tiếp theo.
+
+App sẽ cảnh báo trong các trường hợp sau:
+- **SBD sai định dạng.** SBD phải gồm 6 số: 2 số đầu là khối (10, 11 hoặc 12), 2 số giữa là lớp, 2 số cuối là số thứ tự.
+  Khi SBD sai, app không cho lưu cho đến khi sửa xong.
+- **Mã đề không có trong file đáp án.** App cũng không cho lưu.
+- **Cột KHỐI tô khác với khối trong SBD.**
+- **SBD đã được chấm trước đó.** Nếu lưu lại, điểm mới sẽ ghi đè lên dòng cũ trên Google Sheets.
+
+**Khi mất mạng:** điểm vẫn được lưu trên điện thoại và tự gửi lên khi có mạng trở lại.
+Biểu tượng ☰ có số màu đỏ cho biết số phiếu chưa gửi. Vào **Lịch sử** và bấm **Gửi lại** để gửi ngay.
+
+## Cách tính điểm (chuẩn Bộ GD 2025)
+
+- **Phần I:** mỗi câu đúng được 0,25 điểm. 24 câu, tối đa 6 điểm.
+  Câu bỏ trống hoặc tô từ 2 ô trở lên tính là sai.
+- **Phần II:** mỗi câu có 4 ý, tính điểm theo số ý đúng:
+  - đúng 1 ý: 0,1 điểm;
+  - đúng 2 ý: 0,25 điểm;
+  - đúng 3 ý: 0,5 điểm;
+  - đúng cả 4 ý: 1 điểm.
+
+  4 câu, tối đa 4 điểm.
+
+## Google Sheets
+
+Mỗi lớp là một tab, đặt tên theo `Khối-Lớp` (ví dụ `11-03`). Mỗi tab gồm các cột:
+
+| SBD | Khối | Lớp | STT | Mã đề | Điểm P.I | Điểm P.II | Tổng điểm | Số câu đúng P.I | Bài làm P.I | Bài làm P.II | Thời gian chấm |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+
+- Các dòng được sắp xếp theo STT.
+- Ở cột "Bài làm":
+  - `-` là câu bỏ trống (hoặc tô từ 2 ô trở lên);
+  - `Đ`/`S` là lựa chọn Đúng/Sai của Phần II.
+
+---
+
+## Đưa app lên mạng (GitHub Pages)
+
+Camera điện thoại chỉ hoạt động khi trang web chạy qua **HTTPS**. Cách đơn giản nhất là dùng GitHub Pages (miễn phí):
+
+1. Tạo một repository trên GitHub, rồi đưa **nội dung thư mục `web/`** lên đó.
+   **Không** đưa thư mục `docs/` lên, vì trong đó có đáp án.
+2. Vào **Settings → Pages**, chọn nhánh `main`, thư mục `/ (root)`, rồi bấm **Save**.
+3. Sau khoảng 1 phút, app chạy tại địa chỉ `https://<tên-tài-khoản>.github.io/<tên-repo>/`.
+
+> Mỗi khi cập nhật app, hãy tăng `VERSION` trong `web/sw.js` để điện thoại tải bản mới.
+
+## Dành cho người phát triển
+
+- `web/`: mã nguồn app (HTML/CSS/JS thuần, không cần build).
+  - `js/omr.js`: nhận diện phiếu.
+  - `js/grading.js`: chấm điểm.
+  - `js/store.js`: lưu dữ liệu và gửi điểm lên Sheets.
+  - `js/app.js`: giao diện.
+- `js/template.js`: toạ độ các ô trên phiếu, sinh bằng `python tools/build_template.py` từ `tools/template_sheet.png` (ảnh phiếu trích từ PDF đề).
+  **Nếu đổi mẫu phiếu**, thay ảnh này và chạy lại script.
+- Test:
+  - `npm run gen`: sinh ảnh chụp giả lập vào `tests/data/` (cần `pip install pymupdf opencv-python-headless`).
+  - `npm test`: chạy test chấm điểm và test nhận diện phiếu.
+- Chạy thử trên máy tính, không cần camera:
+  1. Chạy `python -m http.server 8765` tại thư mục gốc.
+  2. Mở `http://localhost:8765/web/?testimg=/tests/data/case_003.jpg`.
