@@ -70,14 +70,26 @@ Biểu tượng ☰ có số màu đỏ cho biết số phiếu chưa gửi. Và
 ## Tải điểm về bằng file Excel
 
 1. Bấm ☰ để mở **Đã chấm**, rồi bấm **Tải file Excel**. Nút này có ở cả 2 cách lưu.
-2. File `Diem_<ngày>_<giờ>.xlsx` gồm mọi phiếu còn trên máy. Mỗi lớp là 1 tab, các cột giống bảng ở mục Google Sheets bên dưới.
+2. File `Diem_<tên đợt>_<ngày>_<giờ>.xlsx` gồm mọi phiếu của đợt đang chọn. Mỗi lớp là 1 tab, các cột giống bảng ở mục Google Sheets bên dưới.
    SBD chấm nhiều lần chỉ lấy lần mới nhất.
 
 Lưu ý khi **chỉ lưu trên máy**:
 - Điểm nằm trong trình duyệt của điện thoại đó. Xoá dữ liệu trình duyệt, dùng tab ẩn danh hoặc đổi máy là mất điểm.
   Safari trên iPhone còn có thể tự xoá dữ liệu nếu lâu không mở app, nên hãy thêm app vào màn hình chính và **tải file Excel sau mỗi buổi chấm**.
-- Trước khi chấm **kỳ thi khác**, hãy tải file Excel rồi bấm **Xoá tất cả**. Nếu không, học sinh có cùng SBD sẽ bị ghi đè điểm.
-- Nếu sau này chuyển sang Google Sheets, các phiếu đang lưu trên máy chỉ được gửi lên khi bấm **Gửi phiếu chưa gửi**.
+- Trước khi chấm **kỳ thi khác**, hãy tạo đợt kiểm tra mới (xem bên dưới). Chấm chung một đợt thì học sinh có cùng SBD sẽ bị ghi đè điểm.
+- Nếu sau này chuyển sang Google Sheets, chỉ phiếu của đợt mặc định (ban đầu tên là "Đợt 1") được gửi, khi bấm **Gửi phiếu chưa gửi**.
+  Các đợt khác vẫn nằm trên máy, chuyển lại chế độ lưu trên máy là thấy.
+
+## Nhiều đợt kiểm tra (chỉ khi lưu trên máy)
+
+Mỗi đợt có file đáp án và danh sách điểm riêng, nên điểm các đợt không ghi đè nhau.
+
+1. Ở màn hình chụp, bấm nút **Đợt: …** ở góc trên.
+2. Nhập tên, ví dụ "Giữa kỳ 1", rồi bấm **Tạo**. App mở Cài đặt để tải file đáp án của đợt đó.
+3. Muốn chấm tiếp hoặc tải điểm của đợt cũ, bấm **Đợt: …** rồi chạm vào đợt đó.
+
+Trước khi chấm, hãy nhìn tên đợt trên màn hình chụp để chắc chắn đang chấm đúng đợt.
+**Xoá đợt** sẽ xoá luôn file đáp án và mọi phiếu của đợt, nên hãy tải file Excel về trước.
 
 ## Cách tính điểm (chuẩn Bộ GD 2025)
 

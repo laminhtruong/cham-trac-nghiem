@@ -13,6 +13,7 @@
 | Nền tảng | Web app chụp từng phiếu bằng camera (dùng trên điện thoại; máy tính có webcam cũng chạy được). Không có chế độ chấm hàng loạt |
 | Tính điểm | Chuẩn Bộ GD 2025: P.I 0,25đ/câu; P.II mỗi câu: 1 ý 0,1 · 2 ý 0,25 · 3 ý 0,5 · 4 ý 1đ. Tổng 10đ |
 | Nơi lưu điểm | Chọn trong Cài đặt: chỉ lưu trên máy (mặc định, xuất `.xlsx`) hoặc gửi lên Google Sheets |
+| Đợt kiểm tra | Chỉ khi lưu trên máy: mỗi đợt có đáp án, danh sách phiếu và file Excel riêng. Google Sheets chỉ dùng đợt mặc định |
 | Google Sheets | 1 file, mỗi lớp 1 tab (vd `11-03`) |
 | Danh sách HS | Không có, chỉ lưu SBD |
 
