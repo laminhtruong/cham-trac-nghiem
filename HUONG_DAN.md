@@ -1,11 +1,15 @@
 # Hướng dẫn sử dụng app Chấm trắc nghiệm
 
-App dùng camera điện thoại để chụp phiếu trả lời (trang 1 của đề), tự chấm điểm, rồi lưu điểm vào Google Sheets.
-Mỗi lớp được lưu thành 1 tab riêng.
+App dùng camera điện thoại để chụp phiếu trả lời (trang 1 của đề), tự chấm điểm, rồi lưu điểm. Có 2 cách lưu, chọn trong **Cài đặt → Nơi lưu điểm**:
+
+- **Chỉ lưu trên máy này** (mặc định): không cần cài đặt gì, tải điểm về bằng file Excel. **Bỏ qua Bước 1.**
+- **Google Sheets**: điểm tự gửi lên file Sheets của thầy/cô. Cần làm Bước 1.
+
+Ở cả 2 cách, mỗi lớp là 1 tab riêng.
 
 ---
 
-## Bước 1. Tạo Google Sheets và Apps Script (làm 1 lần)
+## Bước 1. Tạo Google Sheets và Apps Script (làm 1 lần, chỉ khi dùng Google Sheets)
 
 1. Tạo một file Google Sheets mới, ví dụ đặt tên là "Điểm KTCKI Tin 11".
 2. Trên thanh menu, chọn **Tiện ích mở rộng → Apps Script**.
@@ -31,6 +35,7 @@ Mỗi lớp được lưu thành 1 tab riêng.
 1. Mở app bằng Chrome (Android) hoặc Safari (iPhone), rồi cho phép app dùng camera.
 2. Bấm biểu tượng ⚙ **Cài đặt**:
    - **File đáp án (CSV):** chọn file đáp án, ví dụ `DapAn_KTCKI_TinHoc11_48MaDe.csv`. Cần chép file vào điện thoại trước.
+   - **Nơi lưu điểm:** chọn *Chỉ lưu trên máy này* hoặc *Google Sheets*. Các mục dưới đây chỉ cần khi dùng Google Sheets.
    - **URL Apps Script:** dán URL đã sao chép ở Bước 1.
    - **Mã bí mật:** nhập đúng mã `MA_BI_MAT` đã đặt ở Bước 1.
    - Bấm **Lưu**, rồi bấm **Kiểm tra kết nối**. App sẽ báo ✔ nếu kết nối thành công.
@@ -50,17 +55,29 @@ File CSV cần có các cột `MaDe, I.1 … I.24, II.1a … II.4d`, đáp án P
    - Câu nền **vàng** là câu cần xem lại: học sinh bỏ trống, tô 2 ô, tô quá mờ, hoặc có vết tẩy.
    - Nếu app đọc sai, bấm vào đáp án ở danh sách bên dưới để sửa, hoặc sửa trực tiếp ô SBD và Mã đề.
    - Chạm vào ảnh để phóng to.
-5. Bấm **Lưu & chụp tiếp**. Điểm được gửi lên Google Sheets và app quay lại camera để chụp phiếu tiếp theo.
+5. Bấm **Lưu & chụp tiếp**. Điểm được lưu (và gửi lên Google Sheets nếu đã chọn), app quay lại camera để chụp phiếu tiếp theo.
 
 App sẽ cảnh báo trong các trường hợp sau:
 - **SBD sai định dạng.** SBD phải gồm 6 số: 2 số đầu là khối (10, 11 hoặc 12), 2 số giữa là lớp, 2 số cuối là số thứ tự.
   Khi SBD sai, app không cho lưu cho đến khi sửa xong.
 - **Mã đề không có trong file đáp án.** App cũng không cho lưu.
 - **Cột KHỐI tô khác với khối trong SBD.**
-- **SBD đã được chấm trước đó.** Nếu lưu lại, điểm mới sẽ ghi đè lên dòng cũ trên Google Sheets.
+- **SBD đã được chấm trước đó.** Nếu lưu lại, điểm mới sẽ ghi đè điểm cũ.
 
-**Khi mất mạng:** điểm vẫn được lưu trên điện thoại và tự gửi lên khi có mạng trở lại.
-Biểu tượng ☰ có số màu đỏ cho biết số phiếu chưa gửi. Vào **Lịch sử** và bấm **Gửi lại** để gửi ngay.
+**Khi mất mạng (chế độ Google Sheets):** điểm vẫn được lưu trên điện thoại và tự gửi lên khi có mạng trở lại.
+Biểu tượng ☰ có số màu đỏ cho biết số phiếu chưa gửi. Vào **Lịch sử** và bấm **Gửi phiếu chưa gửi** để gửi ngay.
+
+## Tải điểm về bằng file Excel
+
+1. Bấm ☰ để mở **Đã chấm**, rồi bấm **Tải file Excel**. Nút này có ở cả 2 cách lưu.
+2. File `Diem_<ngày>_<giờ>.xlsx` gồm mọi phiếu còn trên máy. Mỗi lớp là 1 tab, các cột giống bảng ở mục Google Sheets bên dưới.
+   SBD chấm nhiều lần chỉ lấy lần mới nhất.
+
+Lưu ý khi **chỉ lưu trên máy**:
+- Điểm nằm trong trình duyệt của điện thoại đó. Xoá dữ liệu trình duyệt, dùng tab ẩn danh hoặc đổi máy là mất điểm.
+  Safari trên iPhone còn có thể tự xoá dữ liệu nếu lâu không mở app, nên hãy thêm app vào màn hình chính và **tải file Excel sau mỗi buổi chấm**.
+- Trước khi chấm **kỳ thi khác**, hãy tải file Excel rồi bấm **Xoá tất cả**. Nếu không, học sinh có cùng SBD sẽ bị ghi đè điểm.
+- Nếu sau này chuyển sang Google Sheets, các phiếu đang lưu trên máy chỉ được gửi lên khi bấm **Gửi phiếu chưa gửi**.
 
 ## Cách tính điểm (chuẩn Bộ GD 2025)
 
@@ -107,6 +124,7 @@ Lưu ý:
   - `js/omr.js`: nhận diện phiếu.
   - `js/grading.js`: chấm điểm.
   - `js/store.js`: lưu dữ liệu và gửi điểm lên Sheets.
+  - `js/export.js`: xuất file Excel.
   - `js/app.js`: giao diện.
 - `js/template.js`: toạ độ các ô trên phiếu, sinh bằng `python tools/build_template.py` từ `tools/template_sheet.png` (ảnh phiếu trích từ PDF đề).
   **Nếu đổi mẫu phiếu**, thay ảnh này và chạy lại script.

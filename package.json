@@ -3,7 +3,7 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "test": "node tests/grading.test.js && node tests/omr.test.js",
+    "test": "node tests/grading.test.js && node tests/export.test.js && node tests/omr.test.js",
     "gen": "python tools/make_test_photos.py 40 1"
   }
 }
